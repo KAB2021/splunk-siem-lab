@@ -1,0 +1,6 @@
+index=homelab "<EventID>4625</EventID>"
+| rex "<Data Name='TargetUserName'>(?<TargetUserName>[^<]+)</Data>"
+| rex "<Data Name='IpAddress'>(?<IpAddress>[^<]+)</Data>"
+| stats count as failed_attempts, values(TargetUserName) as usernames by IpAddress
+| where failed_attempts > 5
+| sort -failed_attempts

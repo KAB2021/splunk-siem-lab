@@ -1,0 +1,7 @@
+index=homelab "<EventID>1</EventID>" "payload"
+| rex "<Data Name='Image'>(?<Image>[^<]+)</Data>"
+| rex "<Data Name='ParentImage'>(?<ParentImage>[^<]+)</Data>"
+| rex "<Data Name='CommandLine'>(?<CommandLine>[^<]+)</Data>"
+| rex "<Data Name='User'>(?<User>[^<]+)</Data>"
+| table _time, Image, CommandLine, ParentImage, User
+| sort _time

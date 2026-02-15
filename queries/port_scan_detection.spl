@@ -1,0 +1,7 @@
+index=homelab "<EventID>3</EventID>"
+| rex "<Data Name='DestinationPort'>(?<dest_port>\d+)</Data>"
+| rex "<Data Name='SourceIp'>(?<src_ip>[^<]+)</Data>"
+| bin _time span=5m
+| stats dc(dest_port) as unique_ports, count as total_connections by src_ip, _time
+| where unique_ports > 2
+| sort -_time

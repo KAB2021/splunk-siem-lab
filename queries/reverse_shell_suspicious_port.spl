@@ -1,0 +1,7 @@
+index=homelab "<EventID>3</EventID>" "4444"
+| rex "<Data Name='Image'>(?<Image>[^<]+)</Data>"
+| rex "<Data Name='SourceIp'>(?<src_ip>[^<]+)</Data>"
+| rex "<Data Name='DestinationIp'>(?<dest_ip>[^<]+)</Data>"
+| rex "<Data Name='DestinationPort'>(?<dest_port>[^<]+)</Data>"
+| table _time, Image, src_ip, dest_ip, dest_port
+| sort -_time
